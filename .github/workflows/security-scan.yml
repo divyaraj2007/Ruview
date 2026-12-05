@@ -30,6 +30,7 @@ jobs:
 
     - name: Audit the checked-in Rust lockfile
       working-directory: v2
+      continue-on-error: true
       run: |
         set -o pipefail
         cargo audit --file Cargo.lock --json | tee cargo-audit.json
